@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gruppen am Glücksrad auslosen: Die Klasse sieht am Smartboard, wie jeder Name gezogen und einer Gruppe zugeordnet wird, mit Ton und im Vollbild. Kostenfrei, ohne Anmeldung.">
 <title>Gruppenrad</title>
 <style>
 /* Inter (SIL Open Font License) steckt in der Datei: das Rad läuft an jedem Ort, auch offline und vom USB-Stick */
@@ -79,6 +80,14 @@ button[aria-pressed=false].sym{color:#9AA6B2}
 input[type=file]{display:none}
 @media (max-aspect-ratio:1/1){.buehne{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;overflow:auto;padding-top:3vh;gap:6vh 4vw}.rad{grid-column:1/-1;justify-self:center;width:min(86vw,54vh)}.links{align-items:flex-start}.seite{max-height:none}}
 @media (prefers-reduced-motion:reduce){.platz.naechster,.platz.neu,.ende div{animation:none}}
+
+.recht{position:fixed;left:0;right:0;bottom:2px;z-index:19;margin:0;text-align:center;font-size:12px;color:var(--grau)}
+.recht a{color:inherit;text-decoration:none;display:inline-block;padding:6px 4px}
+.recht a:hover,.recht a:focus-visible{text-decoration:underline}
+body[data-phase="lauf"] .recht,body[data-phase="fertig"] .recht{display:none}
+.leiste{bottom:38px}
+.buehne{padding-bottom:calc(12vh + 16px)}
+@media (max-width:720px){.recht{background:#fff}}
 </style>
 </head>
 <body>
@@ -121,6 +130,7 @@ input[type=file]{display:none}
     <button type="button" class="haupt" id="bOk">Übernehmen</button>
   </div>
 </div>
+<p class="recht"><a href="https://florianloyns.com/">Weitere Werkzeuge</a> · <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum &amp; Datenschutz</a></p>
 
 <script>
 {
@@ -272,7 +282,7 @@ function zeigen(){
   const gc=GFARBEN[nd%GFARBEN.length];document.documentElement.style.setProperty('--g',gc);
   $('dranName').textContent=st.titel[nd];$('dran').style.visibility=rest?'visible':'hidden';
   $('gZahl').textContent=st.n;$('bTon').setAttribute('aria-pressed',st.ton);$('welle').style.display=st.ton?'':'none';
-  const phase=!rest?'fertig':(verteilt()?'lauf':'start');
+  const phase=!rest?'fertig':(verteilt()?'lauf':'start');document.body.dataset.phase=phase;
   document.querySelectorAll('.leiste .k').forEach(e=>{const an=e.dataset.phase.split(' ').includes(phase);e.classList.toggle('weg',!an);if(e.tagName==='BUTTON')e.tabIndex=an?0:-1;e.querySelectorAll('button').forEach(b=>b.tabIndex=an?0:-1)});
   if(phase!=='lauf'&&phase!=='fertig')neuEntschaerfen();
   $('bDreh').disabled=$('bAlle').disabled=laeuft||!rest;
